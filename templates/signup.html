@@ -1,0 +1,424 @@
+{% load static %}
+{% if messages %}
+    <div id="message-pop-up" class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="Pathaan - One Page Parallax Template" />
+    <meta name="keywords" content="agency, business, corporate, creative, html5, modern, multipurpose, One Page, parallax, startup" />
+    <!-- SITE TITLE -->
+    <title>Cybersoltec - Cyber security</title>
+    <!-- Latest Bootstrap min CSS -->
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}" />
+    <!-- Google Font -->
+    <link href="{% static 'https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800&display=swap' %}" rel="stylesheet" />
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="{% static 'assets/fonts/fontawesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/fonts/themify-icons.css' %}" />
+    <!-- - owl carousel Css -->
+    <link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.carousel.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.theme.css' %}" />
+    <!-- jquery-simple-mobilemenu Css -->
+    <link rel="stylesheet" href="{% static 'assets/css/jquery-simple-mobilemenu.css' %}" />
+    <!-- MAGNIFIC CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}" />
+    <!-- animate CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}" />
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" />
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--       [if lt IE 9]>
+		  <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+		  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+		<![endif]       -->
+    <title>signup</title>
+  </head>
+  <style>
+    .signup-form {
+      background-color: rgba(255, 255, 255, 0.1);
+      /* Slight transparency */
+      padding: 30px;
+      margin: 60px 0 0 60px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.4);
+      width: 350px;
+      backdrop-filter: blur(10px);
+      /* For a glassmorphism effect */
+    }
+    
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      font-size: 1.5em;
+      letter-spacing: 2px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #bbb;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid #444;
+      box-sizing: border-box;
+      font-size: 16px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+    
+    .form-group input::placeholder {
+      color: #ccc;
+    }
+    
+    .form-group input:focus {
+      border-color: #28a745;
+      outline: none;
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+
+        /* Password Strength Indicator */
+        .password-strength {
+          height: 10px;
+          width: 100%;
+          margin-top: 5px;
+          border-radius: 5px;
+          background: #ddd;
+          transition: width 0.3s ease-in-out;
+      }
+
+      .weak {
+          background: red;
+          width: 33%;
+      }
+
+      .moderate {
+          background: orange;
+          width: 66%;
+      }
+
+      .strong {
+          background: green;
+          width: 100%;
+      }
+    
+    .submit-btn {
+      background: linear-gradient(90deg, #28a745, #34c759);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .submit-btn:hover {
+      background: linear-gradient(90deg, #218838, #28a745);
+    }
+    
+    .form-footer {
+      text-align: center;
+      margin-top: 15px;
+    }
+    
+    .form-footer a {
+      color: #34c759;
+      text-decoration: none;
+    }
+    
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Style the Register button on the top right */
+    .register-now {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, #ff6ec4, #7873f5);
+      color: white;
+      text-transform: uppercase;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .register-now:hover {
+      background: linear-gradient(90deg, #ff6ec4, #b742f5);
+    }
+
+    #message-pop-up {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background-color: rgba(52, 199, 89, 0.9); /* Matching neon green for success */
+      color: white;
+      padding: 15px 20px;
+      border-radius: 5px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+      display: none; /* Hidden initially */
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+  }
+  
+  #message-pop-up.alert-error {
+      background-color: rgba(220, 53, 69, 0.9); /* Neon red for error */
+  }
+  
+  #message-pop-up ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+  }
+  
+  #message-pop-up li {
+      margin: 0;
+      padding: 0;
+  }  
+
+  /* Style for the info icon */
+.info-icon {
+  background-color: #ff6ec4;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+/* Tooltip styling */
+.tooltip-content {
+  display: none;
+  position: absolute;
+  left: 30px;
+  top: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  width: 250px;
+  font-size: 14px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.tooltip-content ul {
+  padding-left: 20px;
+  margin: 5px 0;
+}
+
+.tooltip-content li {
+  font-size: 12px;
+}
+
+  </style>
+
+  <body data-spy="scroll" data-offset="50">
+    <!-- START PRELOADER -->
+    <div class="preloaders">
+      <span class="loader"></span>
+    </div>
+    <!-- END PRELOADER -->
+
+    <!-- START NAVBAR -->
+    <div id="navigation" class="navbar-light bg-faded site-navigation">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-20 align-self-center">
+          <div class="site-logo">
+            <a href="{% url 'home' %}"><img src="{% static 'assets/img/logo-top.png' %}" alt="" /></a>
+            <span id="site-logo">Cybersoltec</span>
+          </div>
+        </div>
+        <!-- - END Col -->
+
+        <div class="col-60 d-flex justify-content-center"></div>
+        <!-- - END Col -->
+
+        <div class="col-20 d-none d-xl-block text-end align-self-center">
+          <a href="{% url 'login' %}" class="btn_one">Login </a>
+        </div>
+        <!-- - END Col -->
+
+      <!-- - END ROW -->
+    </div>
+    <!-- - END CONTAINER -->
+    </div>
+    <!-- END NAVBAR -->
+    <!-- START HOME -->
+    <section class="home_bg" style="background-image: url({% static 'assets/img/bg/home-bg2.jpg' %});  background-size:cover; background-position: center center;">
+      <br>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 col-sm-6 col-xs-12">
+            <div class="signup-form">
+              <h2>Sign Up</h2>
+              <form action="{% url 'signup' %}" method="POST">{% csrf_token %}
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input type="name" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="password">Password</label>
+                  <div style="position: relative; display: flex; align-items: center;">
+                      <input type="password" id="password" name="password" required>
+                      <span class="info-icon" onclick="toggleTooltip()">!</span>
+                      
+                      <!-- Password Criteria Tooltip -->
+                      <div id="password-tooltip" class="tooltip-content">
+                          <p><strong>Password Strength Criteria:</strong></p>
+                          <ul>
+                              <li><span style="color: red;">Weak:</span> At least 6 characters</li>
+                              <li><span style="color: orange;">Moderate:</span> 8+ characters, Upper & Lowercase, Numbers</li>
+                              <li><span style="color: green;">Strong:</span> 10+ characters, Upper & Lowercase, Numbers & Symbols</li>
+                          </ul>
+                      </div>
+                  </div>
+                  <div class="password-strength" id="password-strength"></div>
+                  <small id="password-strength-text" style="color: white;"></small>
+              </div>
+
+                <button type="submit" class="submit-btn">Sign Up</button>
+                </form>
+              <div class="form-footer">
+                <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+              </div>
+            </div>
+          </div>
+          <!-- - END COL -->
+          <div class="col-lg-6 col-sm-6 col-xs-12">
+            <div class="home_me_img">
+              <img src="{% static 'assets/img/home-img2.png' %}" class="img-fluid" alt="" />
+            </div>
+          </div>
+          <!-- - END COL -->
+        </div>
+        <!-- - END ROW -->
+      </div>
+      <!-- - END CONTAINER -->
+    </section>
+    <!-- END HOME -->
+  </body>
+    <!-- Latest jQuery -->
+    <script src="{% static 'assets/js/jquery-1.12.4.min.js' %}"></script>
+    <!-- Latest compiled and minified Bootstrap -->
+    <script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+    <!-- modernizer JS -->
+    <script src="{% static 'assets/js/modernizr-2.8.3.min.js' %}"></script>
+    <!-- jquery-simple-mobilemenu.min -->
+    <script src="{% static 'assets/js/jquery-simple-mobilemenu.js' %}"></script>
+    <!-- owl-carousel min js -->
+    <script src="{% static 'assets/owlcarousel/js/owl.carousel.min.js' %}"></script>
+    <!-- magnific-popup js -->
+    <script src="{% static 'assets/js/jquery.magnific-popup.min.js' %}"></script>
+    <!-- countTo js -->
+    <script src="{% static 'assets/js/jquery.inview.min.js' %}"></script>
+    <!-- stellar js -->
+    <script src="{% static 'assets/js/jquery.stellar.min.js' %}"></script>
+    <!-- scrolltopcontrol js -->
+    <script src="{% static 'assets/js/scrolltopcontrol.js' %}"></script>
+    <!-- jquery.bubble js -->
+    <script src="{% static 'assets/js/superMarquee.min.js' %}"></script>
+    <!-- WOW - Reveal Animations When You Scroll -->
+    <script src="{% static 'assets/js/wow.min.js' %}"></script>
+    <!-- scripts js -->
+    <script src="{% static 'assets/js/scripts.js' %}"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          const messagePopUp = document.getElementById('message-pop-up');
+          if (messagePopUp) {
+              messagePopUp.style.display = 'block'; // Show the pop-up
+              
+              // Hide the pop-up after 2 seconds (2000 milliseconds)
+              setTimeout(function() {
+                  messagePopUp.style.display = 'none';
+              }, 5000);
+          }
+      });
+    </script>    
+    <script>
+      function toggleTooltip() {
+        var tooltip = document.getElementById("password-tooltip");
+        tooltip.style.display = (tooltip.style.display === "block") ? "none" : "block";
+    }
+    
+    // Hide tooltip when clicking outside
+    document.addEventListener("click", function (event) {
+        var tooltip = document.getElementById("password-tooltip");
+        var icon = document.querySelector(".info-icon");
+    
+        if (event.target !== icon && event.target !== tooltip) {
+            tooltip.style.display = "none";
+        }
+    });
+    
+      document.getElementById("password").addEventListener("input", function () {
+          var password = this.value;
+          var strengthBar = document.getElementById("password-strength");
+          var strengthText = document.getElementById("password-strength-text");
+  
+          // Regex patterns for strength check
+          var weakPattern = /(?=.{6,}).*/;
+          var moderatePattern = /(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,}).*/;
+          var strongPattern = /(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])(?=.{10,}).*/;
+  
+          if (strongPattern.test(password)) {
+              strengthBar.className = "password-strength strong";
+              strengthText.innerText = "Strong Password 💪";
+              strengthText.style.color = "green";
+          } else if (moderatePattern.test(password)) {
+              strengthBar.className = "password-strength moderate";
+              strengthText.innerText = "Moderate Password ⚠️";
+              strengthText.style.color = "orange";
+          } else if (weakPattern.test(password)) {
+              strengthBar.className = "password-strength weak";
+              strengthText.innerText = "Weak Password ❌";
+              strengthText.style.color = "red";
+          } else {
+              strengthBar.className = "password-strength";
+              strengthText.innerText = "";
+          }
+      });
+  </script>
+  
+</html>

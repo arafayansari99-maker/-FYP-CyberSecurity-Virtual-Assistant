@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+  Chatbot
+{% endblock %}
+
+{% block body %}
+  <style>
+    .chatbot-info {
+      max-width: 800px;
+      margin: 5vh auto;
+      padding: 40px;
+      background-color: #1f2a47;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .chatbot-title h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #00ffa5;
+    }
+    
+    .chatbot-title p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #ddd;
+    }
+    
+    .chatbot-details h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #00ffa5;
+    }
+    
+    .chatbot-details h3 {
+      font-size: 1.5rem;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: #00ffa5;
+    }
+    
+    .chatbot-details p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #eee;
+      line-height: 1.6;
+    }
+    
+    .chatbot-details {
+      padding: 20px;
+      background-color: #1c2438;
+      border-radius: 8px;
+    }
+  </style>
+  <section class="section-top">
+    <div class="container">
+      <div class="col-lg-10 offset-lg-1 text-center">
+        <div class="section-top-title wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s" data-wow-offset="0">
+          <h1>Chatbot</h1>
+          <ul>
+            <li>
+              <a href="index.html">Home</a>
+            </li>
+            <li>/ Chatbot</li>
+          </ul>
+        </div>
+        <!-- //.HERO-TEXT -->
+      </div>
+      <!-- - END COL -->
+    </div>
+    <!-- - END CONTAINER -->
+  </section>
+  <!-- END SECTION TOP -->
+  <section class="chatbot-info">
+    <div class="chatbot-title">
+      <h1>About Our Chatbot System</h1>
+      <p>Learn how our chatbot assists in detecting cyber attacks with cutting-edge technology.</p>
+      <p>Our chatbot system can be access from any page of our website, As our website pages contains Chatbot button that will answer all questions related to Cyber Security</p>
+    </div>
+
+    <div class="chatbot-details">
+      <h2>Chatbot</h2>
+      <p>Our Chatbot followed a systematic methodology to ensure the development of a robust and accurate image-based cyber attack detection system.</p>
+
+      <h3>1. Data Collection</h3>
+      <p>A diverse dataset of images representing various cyber attacks was compiled. This dataset includes high-quality images as well as more obscure, lower-quality images to simulate real-world conditions. Images were pre-processed to ensure consistency in size, resolution, and format, allowing for better model performance.</p>
+
+      <h3>2. Model Training and Testing</h3>
+      <p>The OCR model was trained using the labeled dataset. The training process involved fine-tuning a pre-trained OCR model on our custom dataset, using transfer learning to reduce the time and computational resources required. The model was evaluated using cross-validation, ensuring that it generalized well to unseen data. Metrics such as accuracy, precision, recall, and F1 score were calculated to assess performance in recognizing and extracting relevant text from images, such as phishing emails or malicious code screenshots.</p>
+
+      <h3>3. Feature Engineering</h3>
+      <p>Text-based features, such as character frequency, word patterns, and keyword analysis, were extracted from images to improve the model’s ability to distinguish between different types of cyber attacks. These textual features were then fed into the OCR model for further analysis and classification, allowing the system to more effectively detect threats based on the extracted textual content.</p>
+
+      <h3>4. Implementation</h3>
+      <p>The website was developed using HTML, CSS, and JavaScript for the frontend, while the backend was built using Python and DJANGO.</p>
+    </div>
+  </section>
+  <!-- Chatbot Trigger Button -->
+  <button id="open-chatbot">Chatbot</button>
+  <!-- Chatbot Popup Window -->
+  <div id="chatbot">
+    <!-- Chatbot Header with Info Icon -->
+    <div id="chatbot-header">
+      <b>CyberSoltec Assistant</b>
+      <span id="saveChatToggle" class="save-chat-icon" title="Toggle Save Chat"><i class="fas fa-folder"></i> <!-- Folder icon --></span>
+      <span id="info-icon" title="How to use"><i class="fas fa-info-circle"></i></span> <!-- Circle-info icon -->
+    </div>
+
+    <!-- Overlay for Instructions -->
+    <div id="info-overlay">
+      <div id="info-content">
+        <h3>How to Talk with the Chatbot:</h3>
+        <ul>
+          <li>Use clear and concise questions for better responses.</li>
+          <li>Specify any details or preferences related to your query.</li>
+          <li>If using images, make sure they are relevant to your question.(Only support .png file)</li>
+          <li>Avoid complex or vague sentences for quicker and accurate answers.</li>
+          <li>Click the 'i' button again to exit this preview.</li>
+        </ul>
+      </div>
+    </div>
+    <div id="chatbot-body">
+      <!-- Chat messages will appear here -->
+      <div id="chatbot-response"></div>
+    </div>
+
+    <!-- Image Preview Section -->
+    <div id="image-preview-container">
+      <button id="close-preview">X</button>
+      <img id="image-preview" src="" alt="Image Preview" />
+    </div>
+
+    <div class="chatbot-input-container">
+      <textarea id="chatbot-input" rows="1" placeholder="Type a message..."></textarea>
+      <input type="file" id="image-input" accept="image/*" />
+      <button id="upload-button"><i class="fas fa-paperclip"></i></button>
+      <button id="chatbot-button"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <script src="{% static 'assets/js/Chatbot.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "Project/wsgi.py",
+            "use": "@vercel/python",
+            "config": {"maxLambdaSize": "15mb", "runtime": "python3.11"}
+        }
+    ],
+    "routes": [
+        {
+            "src": "/static/(.*)",
+            "dest": "/static/$1"
+        },
+        {
+            "src": "/media/(.*)",
+            "dest": "/media/$1"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "Project/wsgi.py"
+        }
+    ],
+    "env": {
+        "DJANGO_SECRET_KEY": "@django_secret_key",
+        "OPENAI_API_KEY": "@openai_api_key",
+        "DEBUG": "false",
+        "ALLOWED_HOSTS": "your-domain.vercel.app"
+    }
+}
